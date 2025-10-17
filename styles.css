@@ -1,0 +1,218 @@
+:root {
+	--bg: #1a0f0a;
+	--card: #2a1f1a;
+	--muted: #c0a898;
+	--text: #f5ebe5;
+	--accent: #ff8c42;
+	--accent-2: #ff6b35;
+	--error: #ff4757;
+	--border: #3e2e28;
+	--shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+	background: radial-gradient(1200px 800px at 20% 0%, #3d2417 0%, var(--bg) 55%), radial-gradient(1000px 700px at 100% 100%, #2d1810 0%, var(--bg) 60%);
+	color: var(--text);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+main {
+	max-width: 980px;
+	margin: 40px auto;
+	padding: 0 16px;
+}
+
+h1 {
+	text-align: center;
+	font-weight: 800;
+	letter-spacing: 0.5px;
+	margin: 0 0 24px;
+	background: linear-gradient(90deg, var(--accent), var(--accent-2));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.container {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	box-shadow: var(--shadow);
+	padding: 20px;
+}
+
+/* Form */
+form[role="search"] {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 12px;
+	align-items: end;
+	margin-bottom: 18px;
+}
+
+form[role="search"] label {
+	grid-column: 1 / -1;
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
+#search-input {
+	width: 100%;
+	padding: 12px 14px;
+	border-radius: 10px;
+	border: 1px solid var(--border);
+	background: #1f1410;
+	color: var(--text);
+	outline: none;
+}
+
+#search-input:focus {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent), transparent 80%);
+}
+
+#search-button {
+	padding: 12px 18px;
+	border-radius: 10px;
+	border: 1px solid color-mix(in oklab, var(--accent), #fff 8%);
+	background: linear-gradient(180deg, color-mix(in oklab, var(--accent), #000 10%), color-mix(in oklab, var(--accent-2), #000 10%));
+	color: #fff;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+#search-button:hover:not(:disabled) {
+	filter: brightness(1.1);
+}
+
+#search-button:disabled,
+#search-button.is-loading {
+	opacity: 0.7;
+	cursor: not-allowed;
+}
+
+/* Output */
+.output {
+	display: grid;
+	gap: 16px;
+}
+
+.top-container {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 12px;
+}
+
+.name-and-id {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.name-and-id #creature-name {
+	font-size: 1.35rem;
+	font-weight: 700;
+}
+
+.name-and-id #creature-id {
+	font-variant-numeric: tabular-nums;
+	color: var(--muted);
+}
+
+.size {
+	display: flex;
+	gap: 12px;
+	color: var(--muted);
+}
+
+#types {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.type {
+	--type-bg: #3a3f58;
+	--type-fg: #fff;
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 0.85rem;
+	text-transform: capitalize;
+	background: var(--type-bg);
+	color: var(--type-fg);
+	border: 1px solid color-mix(in oklab, var(--type-bg), #000 20%);
+}
+
+/* Type colors (common RPG/elemental semantics) */
+.type.fire { --type-bg: #f08030; }
+.type.water { --type-bg: #6890f0; }
+.type.grass { --type-bg: #78c850; }
+.type.electric { --type-bg: #f8d030; --type-fg: #222; }
+.type.ice { --type-bg: #98d8d8; --type-fg: #142;
+}
+.type.fighting { --type-bg: #c03028; }
+.type.poison { --type-bg: #a040a0; }
+.type.ground { --type-bg: #e0c068; --type-fg: #221; }
+.type.flying { --type-bg: #a890f0; }
+.type.psychic { --type-bg: #f85888; }
+.type.bug { --type-bg: #a8b820; --type-fg: #222; }
+.type.rock { --type-bg: #b8a038; --type-fg: #222; }
+.type.ghost { --type-bg: #705898; }
+.type.dragon { --type-bg: #7038f8; }
+.type.dark { --type-bg: #705848; }
+.type.steel { --type-bg: #b8b8d0; --type-fg: #112; }
+.type.fairy { --type-bg: #ee99ac; --type-fg: #221; }
+
+/* Bottom container */
+.bottom-container table {
+	width: 100%;
+	border-collapse: collapse;
+	overflow: hidden;
+	border-radius: 12px;
+	border: 1px solid var(--border);
+}
+
+.bottom-container th,
+.bottom-container td {
+	padding: 12px 14px;
+	text-align: left;
+}
+
+.bottom-container thead th,
+.bottom-container tr:first-child th {
+	background: #221612;
+	color: var(--muted);
+	font-weight: 700;
+}
+
+.bottom-container tbody tr:nth-child(odd) td {
+	background: #241814;
+}
+
+.bottom-container tbody tr:nth-child(even) td {
+	background: #1e1410;
+}
+
+.bottom-container td:first-child {
+	width: 160px;
+	color: var(--muted);
+}
+
+@media (max-width: 640px) {
+	.top-container {
+		grid-template-columns: 1fr;
+	}
+	.container { padding: 16px; }
+}
